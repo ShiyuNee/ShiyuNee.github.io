@@ -71,16 +71,22 @@ author_profile: false
     {% for work in chapter_works %}
     {% assign chart = site.data.research_charts[work.chart] %}
     <article class="research-work" id="{{ work.id }}" aria-labelledby="{{ work.id }}-title">
-      <header class="work-heading"><h4 id="{{ work.id }}-title">{% if work.paper %}<a href="{{ work.paper }}">{{ work.title }}</a>{% else %}{{ work.title }}{% endif %}</h4><div class="work-meta">{% include research-badges.html paper=work %}<span>{{ work.role }}</span>{% if work.status %}<span class="work-status">{{ work.status }}</span>{% endif %}</div></header>
+      <header class="work-heading">{% if work.paradigm %}<p class="work-paradigm">{{ work.paradigm }}</p>{% endif %}<h4 id="{{ work.id }}-title">{% if work.paper %}<a href="{{ work.paper }}">{{ work.title }}</a>{% else %}{{ work.title }}{% endif %}</h4><div class="work-meta">{% include research-badges.html paper=work %}<span>{{ work.role }}</span>{% if work.status %}<span class="work-status">{{ work.status }}</span>{% endif %}</div></header>
       <div class="work-grid">
         <div class="work-copy">
           {% if work.finding %}<p class="work-finding">{{ work.finding }}</p>{% endif %}
           {% for paragraph in work.narrative %}<p>{{ paragraph }}</p>{% endfor %}
-          {% if work.metric %}<div class="work-metric"><strong>{{ work.metric }}</strong><span>{{ work.metric_label }}</span><p>{{ work.metric_note }}</p></div>{% endif %}
           <div class="paper-reference"><div class="paper-links">{% if work.paper %}<a href="{{ work.paper }}">Paper <span aria-hidden="true">↗</span></a>{% endif %}{% if work.code %}<a href="{{ work.code }}">Code & resources <span aria-hidden="true">↗</span></a>{% endif %}{% unless work.paper %}<span>Public paper link will be added after the arXiv release.</span>{% endunless %}</div></div>
         </div>
         <figure class="work-figure work-figure--original"><a href="{{ work.image | relative_url }}" class="figure-zoom" data-caption="{{ work.caption | escape }}" aria-label="Enlarge figure: {{ work.title | escape }}"><img src="{{ work.image | relative_url }}" alt="{{ work.image_alt | escape }}" loading="lazy" decoding="async"><span class="figure-hint">Enlarge figure <span aria-hidden="true">↗</span></span></a><figcaption>{{ work.caption }}</figcaption></figure>
       </div>
+      {% if work.additional_figures %}
+      <div class="work-additional-figures">
+        {% for figure in work.additional_figures %}
+        <figure class="work-figure work-figure--original"><a href="{{ figure.image | relative_url }}" class="figure-zoom" data-caption="{{ figure.caption | escape }}" aria-label="Enlarge method figure: {{ work.title | escape }}"><img src="{{ figure.image | relative_url }}" alt="{{ figure.image_alt | escape }}" loading="lazy" decoding="async"><span class="figure-hint">Enlarge figure <span aria-hidden="true">↗</span></span></a><figcaption>{{ figure.caption }}</figcaption></figure>
+        {% endfor %}
+      </div>
+      {% endif %}
       {% if chart %}
       <div class="work-evidence">
         <p class="eyebrow">Supporting evidence · Correct answers vs. expressed certainty</p>
@@ -99,7 +105,7 @@ author_profile: false
     {% endfor %}
   </section>
   {% endfor %}
-  <div class="program-synthesis"><p class="eyebrow">What connects these studies</p><p>The common target is confidence that is <strong>informative about correctness</strong> and <strong>calibrated to it</strong>. Evaluation makes failures visible; signal analysis and explanation characterize them; learning methods address supervision cost and capability-training settings. Applications test whether better estimates improve decisions. Together, these contributions connect the evaluation of knowledge boundaries to reliable confidence and evidence-informed decisions.</p></div>
+  <div class="program-synthesis"><p class="eyebrow">What connects these studies</p><p>The common target is confidence that is <strong>informative about correctness</strong> and <strong>calibrated to it</strong>. Evaluation makes failures visible; signal analysis and explanation characterize them; two complementary learning paradigms address supervision cost and capability-training experience. Applications test whether better estimates improve decisions. Together, these contributions connect the evaluation of knowledge boundaries to reliable confidence and evidence-informed decisions.</p></div>
 </section>
 
 <section class="extensions-section" id="extensions" aria-labelledby="extensions-title"><div class="wrap">

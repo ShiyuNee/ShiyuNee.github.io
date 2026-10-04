@@ -7,14 +7,14 @@ chapters:
     introduction: "We first ask how accurately a model recognizes its own knowledge limits. We evaluate the mismatch between answer correctness and confidence, then investigate which verbal, probabilistic, and internal signals better reveal likely errors."
   - id: learn-reliability
     number: "02"
-    nav_title: Explaining and improving self-assessment
-    title: What distorts confidence—and how can we learn to correct it?
-    introduction: "Predictive information alone does not ensure reliable confidence. Two complementary questions are why confidence is systematically biased and how reliable confidence can be learned across tasks with limited correctness supervision."
+    nav_title: Explaining and mitigating overconfidence
+    title: Why are models confidently wrong?
+    introduction: "Predictive information alone does not ensure reliable confidence. We investigate popularity-related patterns in confident errors and use those patterns to inform targeted calibration."
   - id: evolving-capability
     number: "03"
-    nav_title: Learning confidence alongside capability
-    title: How can confidence keep pace with capability?
-    introduction: "A different learning setting arises when capability changes during training. Can confidence estimation use the trajectories and verified feedback produced during capability learning, while leaving task optimization unchanged?"
+    nav_title: Learning paradigms for reliable confidence
+    title: Two complementary paradigms for confidence learning
+    introduction: "EliCal separates confidence elicitation from correctness-based calibration, reducing annotation requirements while supporting transfer across tasks. CoCal learns a separate confidence companion from capability-training experience, sharing that experience with task learning while keeping their parameters and objectives distinct."
 
 extensions_title: Broader settings and evaluator reliability
 
@@ -78,10 +78,11 @@ works:
     caption: "A popular generated answer can be wrong. Separating its popularity from the popularity of the correct answer helps explain confidence errors."
     paper: https://arxiv.org/abs/2505.17537
     code: https://github.com/Trustworthy-Information-Access/Popular-but-Wrong
-    transition: "Popularity-aware calibration addresses one identifiable pattern. A complementary challenge is learning reliable confidence across tasks with fewer correctness labels."
+    transition: "A complementary direction concerns the learning process itself: how can reliable confidence be learned with fewer correctness labels, or from capability-training experience?"
 
   - id: elical
-    chapter: learn-reliability
+    chapter: evolving-capability
+    paradigm: "Paradigm 01 · Elicitation-then-calibration"
     title: Annotation-Efficient Universal Honesty Alignment
     venue: ICLR 2026
     role: First author
@@ -97,10 +98,11 @@ works:
     caption: "EliCal separates low-cost confidence elicitation from correctness-based calibration, with HonestyBench as the supporting data resource."
     paper: https://arxiv.org/abs/2510.17509
     code: https://github.com/Trustworthy-Information-Access/Annotation-Efficient-Universal-Honesty-Alignment
-    transition: "EliCal addresses the cost of post-training confidence supervision. Capability training presents another setting: can its verified experience also provide supervision for confidence?"
+    transition: "The second paradigm changes where confidence supervision comes from: the verified experience generated during capability training."
 
   - id: cocal
     chapter: evolving-capability
+    paradigm: "Paradigm 02 · Shared experience, separate learning"
     title: "Shared Experience, Separate Learning: Companion Confidence Calibration for LLMs"
     venue: Preprint
     status: Under review
@@ -115,6 +117,10 @@ works:
     image: /images/research/cocal.png
     image_alt: "CoCal conceptual comparison: post-hoc calibration, coupled reinforcement learning, and shared experience with separate capability and confidence learning."
     caption: "CoCal reuses capability-training experience without coupling confidence learning to policy optimization. Figure 1 from the CoCal preprint."
+    additional_figures:
+      - image: /images/research/cocal-framework.png
+        image_alt: "CoCal method overview: shared RLVR rollouts supply task rewards for policy updates and hidden states with correctness labels for direct supervision of a separate confidence companion."
+        caption: "The same RLVR rollouts support task-policy optimization and direct supervision of a separate confidence companion. Figure 2 from the CoCal preprint."
     caveat: "The companion reads hidden states and estimates confidence separately from the model’s verbal response. Experiments replay cached RLVR experience chronologically to study this learning setting."
     paper: https://arxiv.org/abs/2609.33721
     code:
