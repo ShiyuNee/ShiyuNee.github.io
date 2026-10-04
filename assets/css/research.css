@@ -113,6 +113,9 @@
 }
 /* A keynote-style argument: chapters lead; papers provide the evidence. */
 .paper-index { margin-top: 30px; padding-top: 24px; border-top: 1px solid #c9d5d9; }
+.research-perspective { max-width: 980px; margin: 0 0 28px; }
+.research-perspective .research-thesis { padding-left: 18px; border-left: 3px solid var(--blue); font-size: 19px; font-weight: 550; line-height: 1.55; color: var(--ink); }
+.research-perspective > p:last-child { margin-bottom: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
 .paper-index h3 { font-size: 20px; line-height: 1.4; font-weight: 600; }
 .paper-index a { font-weight: 550; text-decoration: none; }
 .paper-index a:hover { text-decoration: underline; }
@@ -191,6 +194,7 @@
 .work-heading h4 a:hover { text-decoration: underline; }
 .work-grid { align-items: start; margin-top: 24px; }
 .work-copy { font-size: 15px; }
+.work-finding { font-size: 18px; line-height: 1.5; font-weight: 600; color: var(--blue); margin-bottom: 16px; }
 .paper-reference { padding-top: 12px; margin-top: 18px; }
 .paper-links { font-size: 12px; flex-wrap: wrap; }
 .companion-work { background: transparent; border-left: 2px solid var(--line); padding: 10px 20px; }
@@ -202,6 +206,7 @@
 .program-synthesis > p:last-child { margin-bottom: 0; font-size: 18px; line-height: 1.7; }
 .program-synthesis strong { color: var(--blue); font-weight: 550; }
 .extension-grid h3 { line-height: 1.5; }
+.extension-grid article > p.extension-question { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.5; margin-top: 15px; }
 .work-evidence { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
 .work-evidence > .eyebrow { margin-bottom: 16px; }
 .work-figure--data .figure-zoom { padding: 0; }
@@ -226,6 +231,8 @@
   .chapter-heading > p:last-child { font-size: 15px; }
   .research-work { padding-top: 25px; }
   .work-copy { font-size: 14px; }
+  .work-finding { font-size: 17px; }
+  .research-perspective .research-thesis { font-size: 17px; }
   .program-synthesis { margin-top: 30px; padding-top: 22px; }
   .program-synthesis > p:last-child { font-size: 16px; }
 }

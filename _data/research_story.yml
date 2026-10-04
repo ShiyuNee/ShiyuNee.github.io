@@ -3,20 +3,20 @@ chapters:
   - id: recognize-boundaries
     number: "01"
     nav_title: Understanding knowledge boundaries
-    title: Understanding knowledge boundaries
-    introduction: "We began with a practical question: when should a model rely on its own knowledge, and when should it retrieve? Answering it requires measuring the gap between what a model knows and what it thinks it knows."
+    title: Can models recognize when their own knowledge is insufficient?
+    introduction: "We first ask how accurately a model recognizes its own knowledge limits. We evaluate the mismatch between answer correctness and confidence, then investigate which verbal, probabilistic, and internal signals better reveal likely errors."
   - id: learn-reliability
     number: "02"
     nav_title: Explaining and improving self-assessment
-    title: Explaining and improving self-assessment
-    introduction: "The gap between capability and self-assessment raises two connected questions: what systematically biases confidence, and how can reliable confidence be learned beyond a single task?"
+    title: What distorts confidence—and how can we learn to correct it?
+    introduction: "Predictive information alone does not ensure reliable confidence. Two complementary questions are why confidence is systematically biased and how reliable confidence can be learned across tasks with limited correctness supervision."
   - id: evolving-capability
     number: "03"
     nav_title: Learning confidence alongside capability
-    title: Learning confidence alongside capability
-    introduction: "A model’s capabilities change during training. Rather than calibrating only the final model, can we also learn from the successes, failures, and verified outcomes along the way?"
+    title: How can confidence keep pace with capability?
+    introduction: "A different learning setting arises when capability changes during training. Can confidence estimation use the trajectories and verified feedback produced during capability learning, while leaving task optimization unchanged?"
 
-extensions_title: Extending to more demanding settings
+extensions_title: Broader settings and evaluator reliability
 
 works:
   - id: retrieval
@@ -25,38 +25,43 @@ works:
     title: "When Do LLMs Need Retrieval Augmentation? Mitigating LLMs' Overconfidence Helps Retrieval Augmentation"
     venue: ACL 2024 Findings
     role: First author
+    finding: Answering correctly and recognizing correctness are distinct abilities.
     narrative:
-      - "Our ACL 2024 Findings study makes this gap measurable and identifies overconfidence as an obstacle to deciding when retrieval is needed. Mitigating overconfidence improves self-assessment and helps the model seek external knowledge when its own knowledge is insufficient."
-      - "The result connects evaluation to action: better knowledge-boundary perception supports comparable or stronger question-answering performance with fewer retrieval calls. Self-assessment matters because it can improve decisions, not just evaluation scores."
+      - "Can a model distinguish questions it answers correctly from those it answers incorrectly? We separate QA accuracy from binary confidence–correctness agreement, measuring confident errors and correct answers marked uncertain. We find substantial overconfidence; prompting that combines caution with answer explanations improves this measured agreement."
+      - "As an application, we trigger retrieval when the prompted model expresses uncertainty. This combined approach can preserve or improve factual QA performance with fewer retrieval calls in the reported settings. The result reflects changes in both answer quality and confidence, and depends on the quality of retrieved evidence."
+    metric: "22.6%"
+    metric_label: of questions trigger retrieval
+    metric_note: "ChatGPT, 500 Natural Questions examples, dense retrieval: Punish+Explain adaptive prompting yields 55.6% answer accuracy, versus 50.6% with always-on retrieval. Table 5; this compares combined setups."
     image: /images/research/adaptive-retrieval.png
-    image_alt: "Paper figure comparing confidence in incorrect answers before and after confidence alignment across models and datasets."
-    caption: "Reducing confidence in incorrect answers helps expose the knowledge gaps that motivate retrieval. Figure from the ACL 2024 Findings paper."
+    image_alt: "Paper figure comparing the fraction of examples with confident but incorrect answers before and after prompting interventions."
+    caption: "The paper measures confident errors separately from QA accuracy and compares them across prompting interventions. Its binary agreement measures are distinct from probabilistic calibration."
     paper: https://aclanthology.org/2024.findings-acl.675/
     code: https://github.com/ShiyuNee/When-to-Retrieve
-    transition: "Once confidence guides decisions, its source matters: does the model reveal everything it knows about its own limits?"
+    transition: "Expressed confidence reveals a gap in self-assessment. Is more useful information about that gap already present in the model’s probabilities and internal states?"
 
   - id: internal-signals
     chapter: recognize-boundaries
     title: Towards Fully Exploiting LLM Internal States to Enhance Knowledge Boundary Perception
     venue: ACL 2025
     role: First author
+    finding: Question-only states support correctness prediction before answer generation.
     narrative:
-      - "We therefore look beyond a model’s verbal confidence to its internal representations. Our ACL 2025 study finds useful knowledge-boundary signals before answer generation and examines how generation changes them, opening the possibility of assessing knowledge gaps before producing a complete answer."
-      - "For post-generation assessment, Confidence Consistency-based Calibration uses reformulated questions to improve the recognition of those gaps. Together with our comparison of confidence expressions below, this work distinguishes the information a model contains from how reliably it communicates that information."
+      - "Alongside our comparison of confidence expressions, we investigate what supervised correctness predictors can extract from internal representations. Predictors trained on question-only states already identify likely success or failure; generated-answer states can provide additional information. These are learned estimates of correctness, not direct access to a model’s knowledge."
+      - "Confidence Consistency-based Calibration (C³) uses consistency across multiple-choice reformulations to revise post-generation confidence predictions. It improves error detection without revising the original answer. The work distinguishes two opportunities: earlier correctness assessment and more reliable post-generation assessment."
     image: /images/research/internal-states.png
     image_alt: "Paper diagram showing where internal representations are extracted before and after answer generation."
-    caption: "Probing internal representations before and after generation reveals when self-assessment signals become available. Figure from the ACL 2025 paper."
+    caption: "Supervised correctness predictors read representations available before or after answer generation. Predictive information is already present in question-only states."
     paper: https://arxiv.org/abs/2502.11677
     code: https://github.com/ShiyuNee/LLM-Knowledge-Boundary-Perception-via-Internal-States
     companion:
       id: confidence-expressions
       title: Are Large Language Models More Honest in Their Probabilistic or Verbalized Confidence?
-      text: "Our CCIR 2024 study compares token-probability and verbalized confidence, complementing the internal-state analysis by asking how the choice of confidence signal affects honesty."
+      text: "Saying “I am certain” and assigning high token likelihood are different signals. With in-domain thresholds, token-likelihood scores achieve higher binary confidence–correctness agreement than verbalized certainty in the evaluated settings, although the signals are weakly correlated at the example level. This does not establish that raw token probabilities are calibrated."
       url: https://arxiv.org/abs/2408.09773
       venue: CCIR 2024
       role: First author
       label: CCIR 2024 · First author
-    transition: "These studies establish the value of self-assessment and identify useful signals. The next challenge is to understand—and reduce—their errors."
+    transition: "Identifying predictive signals raises a related question: what patterns explain confidence errors, and how can those errors be reduced?"
 
   - id: popularity
     chapter: learn-reliability
@@ -64,33 +69,35 @@ works:
     venue: EMNLP 2026
     distinction: Oral
     role: First author
+    finding: Popular wrong answers can still attract high confidence.
     narrative:
-      - "To understand why self-assessment fails, we examine knowledge popularity. Popular wrong answers—and answers strongly associated with the question—can attract high confidence. This reveals a structured bias: familiarity can be mistaken for evidence of correctness."
-      - "Incorporating popularity-related signals improves calibration. The work thus connects an explanation of overconfidence to a practical way of mitigating it: understanding what biases confidence helps us correct its relationship to actual performance."
+      - "Why are some wrong answers assigned high confidence? We distinguish the popularity of ground-truth answers from that of the model’s generated answers in factual QA. Generated-answer popularity and its co-occurrence with the question are associated with confidence even when the answer is wrong."
+      - "Incorporating these popularity signals improves confidence estimation across the evaluated models and datasets. The contribution is an explanation that informs a remedy: examining the answer the model actually generates helps identify systematic confidence errors and mitigate them."
     image: /images/publications/knowledge-popularity.jpg
     image_alt: "Knowledge-popularity framework contrasting a popular wrong answer with a correct answer and illustrating popularity-aware confidence calibration."
-    caption: "A familiar wrong alternative can attract high confidence. The paper distinguishes ground-truth and generation-side popularity signals."
+    caption: "A popular generated answer can be wrong. Separating its popularity from the popularity of the correct answer helps explain confidence errors."
     paper: https://arxiv.org/abs/2505.17537
     code: https://github.com/Trustworthy-Information-Access/Popular-but-Wrong
-    transition: "Explaining a specific bias is one part of the problem. A complementary challenge is learning reliable confidence across tasks without labeling every answer."
+    transition: "Popularity-aware calibration addresses one identifiable pattern. A complementary challenge is learning reliable confidence across tasks with fewer correctness labels."
 
   - id: elical
     chapter: learn-reliability
     title: Annotation-Efficient Universal Honesty Alignment
     venue: ICLR 2026
     role: First author
+    finding: Separating elicitation from calibration makes correctness labels go further.
     narrative:
-      - "EliCal addresses this learning problem by separating two objectives: eliciting an informative confidence signal and calibrating it against correctness. Large-scale self-consistency supervision supports the first stage; a small set of correctness labels supports the second. HonestyBench provides the training and evaluation resource."
-      - "Where popularity-aware calibration targets an identifiable bias, EliCal studies how to learn reliable confidence more generally. Its two-stage design reduces dependence on costly correctness labels, making annotation efficiency part of the honesty-alignment problem."
+      - "Correctness labels are costly when confidence must transfer across tasks. EliCal trains a pre-generation confidence predictor from internal representations while keeping the answer-generating model fixed. It first learns from large-scale self-consistency targets, then calibrates with a small correctness-labeled set."
+      - "On HonestyBench, spanning ten free-form QA datasets, EliCal approaches fully supervised alignment with 1,000 correctness annotations; its confidence estimates also transfer to unseen MMLU tasks. This addresses annotation cost and cross-task transfer, complementing the study of specific confidence biases."
     metric: "1,000"
     metric_label: correctness annotations
-    metric_note: "About 0.18% of the full-supervision correctness labels, approaching fully supervised alignment in the reported experiments; additional self-consistency supervision is used."
+    metric_note: "About 0.18% of the full-supervision correctness labels. Additional self-consistency supervision supports the elicitation stage; the figure does not count all training supervision."
     image: /images/publications/honesty-alignment.jpg
     image_alt: "EliCal two-stage training diagram: confidence elicitation from large-scale consistency data, followed by calibration using a small correctness-labeled set."
     caption: "EliCal separates low-cost confidence elicitation from correctness-based calibration, with HonestyBench as the supporting data resource."
     paper: https://arxiv.org/abs/2510.17509
     code: https://github.com/Trustworthy-Information-Access/Annotation-Efficient-Universal-Honesty-Alignment
-    transition: "EliCal reduces the cost of learning honest confidence. But as task training changes what a model can do, its self-assessment must also keep pace."
+    transition: "EliCal addresses the cost of post-training confidence supervision. Capability training presents another setting: can its verified experience also provide supervision for confidence?"
 
   - id: cocal
     chapter: evolving-capability
@@ -98,35 +105,39 @@ works:
     venue: Preprint
     status: Under review
     role: First author
+    finding: Capability-training experience can also train a separate confidence companion.
     narrative:
-      - "Our latest work, CoCal, extends the learning question to capability-building experience itself. A lightweight confidence companion learns from internal states and verifier feedback in rollouts collected during reinforcement learning with verifiable rewards (RLVR)."
-      - "Task learning and confidence learning share experience, but use separate parameters and optimization; the task-training objective remains unchanged. This explores a further principle for the research program: the experience that builds capability can also support learning to judge that capability, without coupling the two objectives."
+      - "Reinforcement learning with verifiable rewards (RLVR) produces answers together with correctness feedback throughout capability training. CoCal uses the rollout hidden states and verified outcomes to train a lightweight confidence companion. Task and confidence learning share experience while retaining separate parameters and objectives."
+      - "Experiments on Qwen3-8B and Qwen3-14B show improved companion confidence estimates while preserving task performance; CoCal also outperforms matched post-hoc calibration in the Qwen3-8B comparison. This studies a different source and timing of confidence supervision: the trajectory of capability training, rather than only its final model."
     metric: "0.120 → 0.096"
     metric_label: expected calibration error ↓
     metric_note: "Matched post-hoc calibration → CoCal (binary). Qwen3-8B, five math benchmarks, 120 training steps; both retain 63.8% task accuracy."
     image: /images/research/cocal.png
     image_alt: "CoCal conceptual comparison: post-hoc calibration, coupled reinforcement learning, and shared experience with separate capability and confidence learning."
     caption: "CoCal reuses capability-training experience without coupling confidence learning to policy optimization. Figure 1 from the CoCal preprint."
-    caveat: "The companion requires access to hidden states and does not directly change verbalized confidence. Experiments train it by replaying cached training experience in chronological order."
+    caveat: "The companion reads hidden states and estimates confidence separately from the model’s verbal response. Experiments replay cached RLVR experience chronologically to study this learning setting."
     paper: https://arxiv.org/abs/2609.33721
     code:
 
 extensions:
   - id: multimodal-boundaries
     title: Do LVLMs Know What They Know? A Systematic Study of Knowledge Boundary Perception in LVLMs
-    connection: "Extends knowledge-boundary evaluation to answers that depend on visual evidence."
+    question: Does visual input change how a model recognizes its limits?
+    connection: "Across three vision-language models and three VQA datasets, verbal confidence is often overconfident, while token probabilities and answer consistency provide more reliable signals. Calibration methods improve perception, extending the evaluation agenda to knowledge grounded in both images and text."
     venue: EMNLP 2025 Findings
     role: Second author
     url: https://arxiv.org/abs/2508.19111
   - id: multiple-correct-answers
     title: Evaluating and Calibrating LLM Confidence on Questions with Multiple Correct Answers
-    connection: "Revisits evaluation and calibration when correctness is not restricted to a single valid answer."
+    question: What does disagreement mean when several answers are correct?
+    connection: "Our MACE benchmark exposes a failure of common confidence estimates: valid answer diversity can lower estimated confidence even as accuracy rises. Semantic Confidence Aggregation combines confidence over sampled responses to improve calibration, broadening the notion of reliable self-assessment beyond single-answer questions."
     venue: Preprint
     role: Co-first author
     url: https://arxiv.org/abs/2602.07842
   - id: factuality-judgments
     title: How Long Reasoning Chains Influence LLMs' Judgment of Answer Factuality
-    connection: "Examines the reliability of factuality judgments when the evaluator itself is a reasoning model."
+    question: How do reasoning chains affect an external judge’s assessment of answer factuality?
+    connection: "Providing reasoning chains can help stronger judges, but fluent reasoning can also make incorrect answers look credible—even to strong judges. This examines the reliability of model-based factuality evaluation, an important counterpart to the answering model’s own self-assessment."
     venue: ACL 2026
     role: Co-first author
     note: SAC Oral Recommendation
@@ -134,7 +145,8 @@ extensions:
     url: https://arxiv.org/abs/2604.06756
   - id: ranking-self-assessment
     title: Can LLM Rerankers Predict Their Own Ranking Performance?
-    connection: "Carries self-assessment from answer correctness to the quality of ranked evidence."
+    question: Can a reranker assess the quality of the ranking it just produced?
+    connection: "Self-consistency across sampled rankings provides competitive quality estimates, while direct verbal confidence is strongly overconfident. Supervised methods produce calibrated estimates with a few extra output tokens, carrying self-assessment from answer correctness to ranking quality."
     venue: Preprint
     role: First author
     url: https://arxiv.org/abs/2606.03535

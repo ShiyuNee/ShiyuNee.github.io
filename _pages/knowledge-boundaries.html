@@ -2,7 +2,7 @@
 layout: research
 permalink: /research/knowledge-boundaries/
 title: "Knowledge Boundaries & Honest AI"
-excerpt: "A connected research program on knowledge-boundary perception and honesty alignment: making self-assessment measurable, explaining its biases, and learning reliable confidence as capabilities evolve."
+excerpt: "Evaluating, explaining, and improving language models’ knowledge-boundary perception, from identifying confidence errors to learning reliable self-assessment as capabilities evolve."
 author_profile: false
 ---
 
@@ -13,8 +13,8 @@ author_profile: false
     <h1 id="research-title">Knowledge boundaries.<br><em>Honest AI.</em></h1>
     </div>
     <div class="hero-intro">
-    <p class="hero-lead">Knowing an answer is not the same as knowing when to trust it.</p>
-    <p class="hero-description">Our work connects knowledge-boundary evaluation, the explanation of overconfidence, and honesty alignment—with one goal: helping models make better decisions about their own answers.</p>
+    <p class="hero-lead">A capable model should also recognize the limits of its answers.</p>
+    <p class="hero-description">We study how language models assess their knowledge, why they become overconfident, and how to learn confidence that remains reliable across tasks and capability changes.</p>
     <a class="text-link" href="#research">Explore the research story <span aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -22,12 +22,16 @@ author_profile: false
 
 <section class="why-section" id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="section-heading"><p class="eyebrow">01 / Our perspective</p><h2 id="why-title">Self-assessment is part of decision-making.</h2><p>Recognizing its limits helps a model decide when to answer, seek evidence, or defer. We study how to make this judgment reliable—not merely how to attach a confidence score.</p></div>
+    <div class="section-heading"><p class="eyebrow">01 / The central question</p><h2 id="why-title">How can models recognize what they know—and what they do not?</h2><p>Knowledge-boundary perception is the ability to recognize one’s knowledge limits. We study it through answer correctness under specified tasks and generation settings. Two complementary criteria matter: calibration—whether confidence matches empirical correctness rates—and discrimination—whether likely errors can be separated from correct answers. Our honesty-alignment work develops more reliable confidence estimates.</p></div>
+    <div class="research-perspective">
+      <p class="research-thesis">Reliable AI requires both task competence and accurate awareness of its limits.</p>
+      <p>These estimates can inform decisions. Adaptive retrieval is a tested application in our work; abstention, model routing, and reasoning-budget allocation are broader uses. Claim-level feedback for self-improvement motivates our longer-term agenda.</p>
+    </div>
     <figure class="motivation-figure motivation-figure--paper">
       <a class="figure-zoom motivation-zoom" href="{{ '/images/research/knowledge-boundaries-framework-v3.png' | relative_url }}" data-caption="Five-part conceptual overview. Knowledge-boundary perception means knowing what the model knows and what it does not know. Blue represents what the model knows; red represents what it thinks it knows. Evaluate calibration and error discrimination; explain popularity–confidence associations; improve self-assessment through calibration, label-efficient honesty alignment, and companion learning; apply confidence alongside task needs and costs. Plots are schematic, not empirical results. Verified-feedback self-improvement is a research outlook." aria-label="Read the five-part research framework at full size">
         <img src="{{ '/images/research/knowledge-boundaries-framework-v3.png' | relative_url }}" width="1448" height="1086" alt="Five-part research framework. Definition: knowledge-boundary perception means knowing what the model knows and what it does not know. The blue region represents what the model knows; the red region represents what it thinks it knows. Blue-only areas indicate underconfidence; red-only areas indicate overconfidence. Evaluation: calibration and error discrimination. Explanation: popularity is associated with confidence but is not correctness. Improvement: calibrate signals, perform honesty alignment with fewer labels, and learn confidence alongside capability. Applications: answer or abstain, adaptive retrieval, model routing, and reasoning budgets, taking task needs and costs into account. Verified feedback for self-improvement is marked as an outlook. All plots are conceptual illustrations.">
       </a>
-      <figcaption><span>A conceptual overview of the research direction; plots are schematic. Click to read at full size.</span><a class="figure-original" href="{{ '/images/research/knowledge-boundaries-framework-v3.png' | relative_url }}" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a></figcaption>
+      <figcaption><span>The regions and plots are schematic, not a map of stored knowledge or empirical results. Click to read at full size.</span><a class="figure-original" href="{{ '/images/research/knowledge-boundaries-framework-v3.png' | relative_url }}" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a></figcaption>
     </figure>
     <nav class="paper-index" id="core-papers" aria-labelledby="core-papers-title">
       <h3 id="core-papers-title">Papers in this research program</h3>
@@ -56,13 +60,13 @@ author_profile: false
 </section>
 
 <section class="research-story wrap" id="research" aria-labelledby="story-title">
-  <div class="section-heading"><p class="eyebrow">02 / Developing the argument</p><h2 id="story-title">From observing a gap<br>to learning reliable self-assessment.</h2><p>Across this program, one question persists: how can a model’s judgment of its own answers better reflect what it can actually do?</p></div>
+  <div class="section-heading"><p class="eyebrow">02 / Developing the research question</p><h2 id="story-title">Evaluating, explaining, and improving<br>knowledge-boundary perception.</h2><p>We ask whether a model can distinguish its correct answers from its errors, and whether confidence reflects the likelihood of correctness. The program connects evaluation, signal analysis, explanations of overconfidence, and confidence learning across tasks and capability-training settings.</p></div>
   <nav class="story-map" aria-label="Chapters of the research program">
     {% for chapter in site.data.research_story.chapters %}<a href="#{{ chapter.id }}"><span>{{ chapter.number }}</span> {{ chapter.nav_title }}</a>{% endfor %}
   </nav>
   {% for chapter in site.data.research_story.chapters %}
   <section class="story-chapter" id="{{ chapter.id }}" aria-labelledby="{{ chapter.id }}-title">
-    <header class="chapter-heading"><p class="eyebrow">Chapter {{ chapter.number }}</p><h3 id="{{ chapter.id }}-title">{{ chapter.title }}</h3><p>{{ chapter.introduction }}</p></header>
+    <header class="chapter-heading"><p class="eyebrow">{{ chapter.number }} / {{ chapter.nav_title }}</p><h3 id="{{ chapter.id }}-title">{{ chapter.title }}</h3><p>{{ chapter.introduction }}</p></header>
     {% assign chapter_works = site.data.research_story.works | where: 'chapter', chapter.id %}
     {% for work in chapter_works %}
     {% assign chart = site.data.research_charts[work.chart] %}
@@ -70,6 +74,7 @@ author_profile: false
       <header class="work-heading"><h4 id="{{ work.id }}-title">{% if work.paper %}<a href="{{ work.paper }}">{{ work.title }}</a>{% else %}{{ work.title }}{% endif %}</h4><div class="work-meta">{% include research-badges.html paper=work %}<span>{{ work.role }}</span>{% if work.status %}<span class="work-status">{{ work.status }}</span>{% endif %}</div></header>
       <div class="work-grid">
         <div class="work-copy">
+          {% if work.finding %}<p class="work-finding">{{ work.finding }}</p>{% endif %}
           {% for paragraph in work.narrative %}<p>{{ paragraph }}</p>{% endfor %}
           {% if work.metric %}<div class="work-metric"><strong>{{ work.metric }}</strong><span>{{ work.metric_label }}</span><p>{{ work.metric_note }}</p></div>{% endif %}
           <div class="paper-reference"><div class="paper-links">{% if work.paper %}<a href="{{ work.paper }}">Paper <span aria-hidden="true">↗</span></a>{% endif %}{% if work.code %}<a href="{{ work.code }}">Code & resources <span aria-hidden="true">↗</span></a>{% endif %}{% unless work.paper %}<span>Public paper link will be added after the arXiv release.</span>{% endunless %}</div></div>
@@ -78,7 +83,7 @@ author_profile: false
       </div>
       {% if chart %}
       <div class="work-evidence">
-        <p class="eyebrow">Supporting evidence · The capability–confidence gap</p>
+        <p class="eyebrow">Supporting evidence · Correct answers vs. expressed certainty</p>
         {% capture chart_base %}/images/research/charts/{{ work.chart }}{% endcapture %}
         <figure class="work-figure work-figure--data">
           <a href="{{ chart_base | append: '.svg' | relative_url }}" class="figure-zoom data-chart-zoom" data-caption="{{ chart.title | escape }}. {{ chart.subtitle | escape }}. {{ chart.source | escape }}. {{ chart.footnotes | join: ' ' | escape }}" aria-label="Enlarge chart: {{ chart.title | escape }}"><img src="{{ chart_base | append: '.svg' | relative_url }}" width="1080" height="660" alt="{{ chart.title | escape }}. {{ chart.subtitle | escape }}. Metric: {{ chart.metric | escape }}. Values and experimental notes are available below." loading="lazy" decoding="async"><span class="figure-hint">Enlarge chart <span aria-hidden="true">↗</span></span></a>
@@ -94,17 +99,17 @@ author_profile: false
     {% endfor %}
   </section>
   {% endfor %}
-  <div class="program-synthesis"><p class="eyebrow">What this program adds up to</p><p>Our question has developed from <strong>whether models recognize their limits</strong>, to <strong>why they misjudge them</strong>, and <strong>how that judgment can be learned as capabilities change</strong>. The goal is not indiscriminate caution, but self-assessment that supports better decisions. Confidence remains a signal—not proof of correctness.</p></div>
+  <div class="program-synthesis"><p class="eyebrow">What connects these studies</p><p>The common target is confidence that is <strong>informative about correctness</strong> and <strong>calibrated to it</strong>. Evaluation makes failures visible; signal analysis and explanation characterize them; learning methods address supervision cost and capability-training settings. Applications test whether better estimates improve decisions. Together, these contributions connect the evaluation of knowledge boundaries to reliable confidence and evidence-informed decisions.</p></div>
 </section>
 
 <section class="extensions-section" id="extensions" aria-labelledby="extensions-title"><div class="wrap">
-  <div class="section-heading"><p class="eyebrow">03 / Testing the scope of this perspective</p><h2 id="extensions-title">{{ site.data.research_story.extensions_title }}</h2><p>Our related studies test this perspective as the evidence, the meaning of correctness, and the object of evaluation become more complex—from visual answers to factuality judgments and ranked evidence.</p></div>
-  <div class="extension-grid">{% for item in site.data.research_story.extensions %}<article id="{{ item.id }}"><p class="extension-venue">{% include research-badges.html paper=item %}<span class="extension-role">{{ item.role }}</span></p><h3><a href="{{ item.url }}">{{ item.title }} <span aria-hidden="true">↗</span></a></h3><p>{{ item.connection }}</p></article>{% endfor %}</div>
+  <div class="section-heading"><p class="eyebrow">03 / Broadening the scope</p><h2 id="extensions-title">{{ site.data.research_story.extensions_title }}</h2><p>We extend self-assessment to visual inputs, multiple valid answers, and ranked outputs. A related line studies external factuality judges—the evaluators on which assessment itself may rely.</p></div>
+  <div class="extension-grid">{% for item in site.data.research_story.extensions %}<article id="{{ item.id }}"><p class="extension-venue">{% include research-badges.html paper=item %}<span class="extension-role">{{ item.role }}</span></p><h3><a href="{{ item.url }}">{{ item.title }} <span aria-hidden="true">↗</span></a></h3><p class="extension-question">{{ item.question }}</p><p>{{ item.connection }}</p></article>{% endfor %}</div>
   <p class="survey-note"><strong>A broader view of research agents.</strong> In <a href="https://www.preprints.org/manuscript/202511.2077">Deep Research: A Systematic Survey</a>, I contributed the sections on retrieval timing and its open challenges (§3.2.2 and §6.1), connecting knowledge-boundary perception to reliable information-seeking decisions.</p>
 </div></section>
 
 <section class="outlook-section wrap" id="outlook" aria-labelledby="outlook-title">
   <div class="section-heading"><p class="eyebrow">04 / Research outlook</p><h2 id="outlook-title">From “I may be wrong”<br>to “here is what would help.”</h2></div>
-  <div class="outlook-grid"><div><p class="outlook-lead">From assessing an answer to diagnosing and improving it.</p><p>The program so far asks how reliably a model can assess its answers. In open-ended tasks, an answer may be only partly correct. Our next question is finer-grained: which claim is wrong or uncertain, why, and what evidence or reasoning would resolve the gap?</p><p>Such diagnoses could guide retrieval, clarification, and revision. Independently verified outcomes could then support further learning—connecting knowledge-boundary perception to iterative self-improvement.</p></div><ol class="outlook-loop"><li><span>Locate</span>Which claim is uncertain or wrong?</li><li><span>Diagnose</span>What knowledge, evidence, or reasoning is missing?</li><li><span>Correct</span>What action would resolve the gap?</li><li><span>Verify & learn</span>Did the correction work, and does it transfer?</li></ol></div>
+  <div class="outlook-grid"><div><p class="outlook-lead">From judging correctness to diagnosing what would make an answer correct.</p><p>An open-ended answer can mix correct, uncertain, and incorrect claims. Our next goal is to locate those differences, identify the missing knowledge or reasoning, and specify what evidence or action could resolve them.</p><p>This would turn self-assessment into useful feedback for retrieval, clarification, and revision. Independently verified corrections could then provide learning signals for further improvement. Connecting diagnosis, correction, and learning is the next research question.</p></div><ol class="outlook-loop"><li><span>Locate</span>Which claim is uncertain or wrong?</li><li><span>Diagnose</span>What knowledge, evidence, or reasoning is missing?</li><li><span>Correct</span>What action would resolve the gap?</li><li><span>Verify & learn</span>Did the correction work, and does it transfer?</li></ol></div>
   <div class="closing-line"><p>More capable models should also become<br><strong>better judges of their own limits.</strong></p><a class="text-link" href="{{ '/publications/' | relative_url }}">Browse all publications <span aria-hidden="true">↗</span></a></div>
 </section>
