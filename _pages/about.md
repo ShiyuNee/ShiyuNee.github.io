@@ -21,6 +21,7 @@ I am a fourth-year Ph.D. student in Computer Science at [Institute of Computing 
 ## News
 <div class="news-scroll" markdown="1">
 
+- [Oct 2026] Awarded the **National Scholarship for Doctoral Students**
 - [Sep 2026] One paper is selected as **Oral** by EMNLP 2026
 - [Aug 2026] One paper is accepted by **EMNLP 2026**
 - [Apr 2026] One paper is accepted by **ACL 2026**
@@ -53,6 +54,7 @@ I am a fourth-year Ph.D. student in Computer Science at [Institute of Computing 
 
 Hornors and Awards
 ------
+- National Scholarship for Doctoral Students, Ministry of Education, China, 2026
 - Young Scientific and Technological Talent Cultivation Program - Doctoral Track (**中国科协青年科技人才培育工程博士生专项计划**), China Association for Science and Technology, 2025
 - First-Class Academic Scholarship, University of Chinese Academy of Sciences, 2025
 - Merit Student, University of Chinese Academy of Sciences, 2024
