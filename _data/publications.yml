@@ -26,12 +26,12 @@
   papers:
     - title: "Shared Experience, Separate Learning: Companion Confidence Calibration for LLMs"
       authors: "<strong>Shiyu Ni</strong>, Keping Bi, Jiafeng Guo, Yilong Xu, Jingtong Wu, Zengxin Han, and Xueqi Cheng"
-      venue: Preprint
+      venue: "ICLR 2027 · International Conference on Learning Representations"
       description: "Learns confidence alongside capability from shared RLVR experience, using a separate lightweight companion without changing task optimization."
       theme: Companion confidence calibration
       accent: teal
       thumbnail: /images/research/cocal.png
-      conference: Preprint
+      conference: ICLR'27
       links:
         - label: PDF
           icon: ai ai-arxiv

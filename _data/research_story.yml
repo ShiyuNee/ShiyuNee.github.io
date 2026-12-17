@@ -104,8 +104,8 @@ works:
     chapter: evolving-capability
     paradigm: "Paradigm 02 · Shared experience, separate learning"
     title: "Shared Experience, Separate Learning: Companion Confidence Calibration for LLMs"
-    venue: Preprint
-    status: Under review
+    venue: ICLR'27
+    status: Accepted
     role: First author
     finding: Capability-training experience can also train a separate confidence companion.
     narrative:

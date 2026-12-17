@@ -21,6 +21,7 @@ I am a fourth-year Ph.D. student in Computer Science at [Institute of Computing 
 ## News
 <div class="news-scroll" markdown="1">
 
+- [Dec 2026] One paper is accepted by **ICLR 2027**
 - [Oct 2026] Awarded the **National Scholarship for Doctoral Students**
 - [Sep 2026] One paper is selected as **Oral** by EMNLP 2026
 - [Aug 2026] One paper is accepted by **EMNLP 2026**
